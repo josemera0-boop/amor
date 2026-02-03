@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Mi Galaxia para Andrea</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #1a0033, #000);
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+}
+
+/* Pantalla inicio */
+#inicio {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #120022, #000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 9999;
+}
+
+#inicio h1 {
+  font-size: 8vw;
+  color: #ffd6ff;
+  text-shadow: 0 0 25px #ff7ad9;
+}
+
+/* Contenedor principal */
+.viewport {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Galaxia */
+.galaxia {
+  position: absolute;
+  inset: -50%;
+  background:
+    radial-gradient(circle,
+      rgba(255,182,255,0.2),
+      rgba(80,0,120,0.1),
+      transparent 70%);
+  animation: girar 120s linear infinite;
+}
+
+/* Rotación lenta */
+@keyframes girar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Frase central */
+.frase {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-size: 7vw;
+  max-width: 85%;
+  color: #ffd6ff;
+  text-shadow: 0 0 25px #ff7ad9;
+  animation: aparecer 0.6s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translate(-50%, -40%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* Corazones */
+.corazon {
+  position: absolute;
+  font-size: 6vw;
+  animation: flotar 8s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes flotar {
+  from { transform: translateY(110vh); opacity: 0; }
+  to { transform: translateY(-20vh); opacity: 1; }
+}
+
+/* Indicador */
+.indicador {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  font-size: 4vw;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div id="inicio">
+  <div>
+    <h1>✨ Desliza ✨</h1>
+    <p>Descubre lo que siento por ti 💖</p>
+  </div>
+</div>
+
+<div class="viewport" id="viewport">
+  <div class="galaxia"></div>
+  <div class="frase" id="frase"></div>
+  <div class="indicador">⬆️⬇️ Desliza</div>
+</div>
+
+<audio id="musica" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const frases = [
+  "Andrea, eres mi universo 💫",
+  "Mi lugar seguro eres tú 🤍",
+  "Te elegiría en todas mis vidas ✨",
+  "Mi corazón orbita en ti ❤️",
+  "Tu risa es mi constelación favorita 🌌",
+  "Eres magia real ✨",
+  "Donde estés tú, ahí quiero estar 💖",
+  "Mi eternidad tiene tu nombre 💍"
+];
+
+let index = 0;
+const fraseEl = document.getElementById('frase');
+const inicio = document.getElementById('inicio');
+const musica = document.getElementById('musica');
+const viewport = document.getElementById('viewport');
+
+fraseEl.textContent = frases[index];
+
+// Inicio
+inicio.addEventListener('click', () => {
+  inicio.style.display = 'none';
+  musica.play();
+});
+
+// Swipe
+let startY = 0;
+
+viewport.addEventListener('touchstart', e => {
+  startY = e.touches[0].clientY;
+});
+
+viewport.addEventListener('touchend', e => {
+  let endY = e.changedTouches[0].clientY;
+  let diff = startY - endY;
+
+  if (Math.abs(diff) > 40) {
+    if (diff > 0 && index < frases.length - 1) index++;
+    if (diff < 0 && index > 0) index--;
+    fraseEl.textContent = frases[index];
+  }
+});
+
+// Corazones
+setInterval(() => {
+  const heart = document.createElement('div');
+  heart.className = 'corazon';
+  heart.textContent = '❤️';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+  viewport.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 9000);
+}, 700);
+</script>
+
+</body>
+</html>
